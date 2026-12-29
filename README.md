@@ -33,3 +33,10 @@ cut-off 0.035) so the method generalizes to unseen cities.
 ## Usage
 
 `entry.py` sits at the repository root and follows the task kit's interface.
+
+## Submission notes
+
+Practice score: 77.9 (Berlin 52.8, Madrid 70.3, Seoul 64.0, Vienna 76.5, Warsaw 125.9)
+On a population-weighted hexagonal grid of candidate edges, the recipe first builds a population-discounted Steiner trunk connecting the density peaks. It then greedily adds edges by Lagrangian gain (coverage, detour and cycle benefit weighted by the remaining shortfall) until coverage, detour and cut-off thresholds are met, prunes under the same constraints, and keeps the shortest feasible result among 14 deterministic variants.
+The change that saved the most track: pruning redundant edges under the full constraint set after greedy growth, instead of stopping at the first feasible network.
+Where it will fail: an unseen city whose real network sets a much stricter coverage bar than the practice cities, forcing extra track to hold coverage (Warsaw already needed 530 km against the real 421 km to keep coverage up).
